@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+TestResults/
+test-artifacts/
+*.user
+
+# IDE
+.idea/
+.vs/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
