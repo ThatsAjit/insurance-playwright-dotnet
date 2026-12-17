@@ -104,20 +104,20 @@ namespace TricentisTests.Features
 #line 8
     await testRunner.GivenAsync("I open the automobile insurance form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table10 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table20 = new global::Reqnroll.Table(new string[] {
                             "Audi"});
-                table10.AddRow(new string[] {
+                table20.AddRow(new string[] {
                             "BMW"});
-                table10.AddRow(new string[] {
+                table20.AddRow(new string[] {
                             "Ford"});
-                table10.AddRow(new string[] {
+                table20.AddRow(new string[] {
                             "Mercedes Benz"});
-                table10.AddRow(new string[] {
+                table20.AddRow(new string[] {
                             "Porsche"});
-                table10.AddRow(new string[] {
+                table20.AddRow(new string[] {
                             "Skoda"});
 #line 9
-    await testRunner.ThenAsync("the make dropdown includes:", ((string)(null)), table10, "Then ");
+    await testRunner.ThenAsync("the make dropdown includes:", ((string)(null)), table20, "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -143,32 +143,32 @@ namespace TricentisTests.Features
 #line 18
     await testRunner.GivenAsync("I open the automobile insurance form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table11 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table21 = new global::Reqnroll.Table(new string[] {
                             "make",
                             "BMW"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "engine performance",
                             "150"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "date of manufacture",
                             "01/15/2020"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "number of seats",
                             "5"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "fuel type",
                             "Petrol"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "list price",
                             "45000"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "license plate number",
                             "BDD-1234"});
-                table11.AddRow(new string[] {
+                table21.AddRow(new string[] {
                             "annual mileage",
                             "12000"});
 #line 19
-    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table11, "When ");
+    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table21, "When ");
 #line hidden
 #line 28
     await testRunner.AndAsync("I continue to the next step", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -200,29 +200,29 @@ namespace TricentisTests.Features
 #line 32
     await testRunner.GivenAsync("I open the automobile insurance form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table12 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table22 = new global::Reqnroll.Table(new string[] {
                             "make",
                             "Audi"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "engine performance",
                             "5000"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "date of manufacture",
                             "01/15/2020"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "number of seats",
                             "4"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "fuel type",
                             "Diesel"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "list price",
                             "30000"});
-                table12.AddRow(new string[] {
+                table22.AddRow(new string[] {
                             "annual mileage",
                             "8000"});
 #line 33
-    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table12, "When ");
+    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table22, "When ");
 #line hidden
 #line 41
     await testRunner.ThenAsync(("the \"engine performance\" field shows the error \"Must be a number between 1 and 20" +
@@ -252,11 +252,11 @@ namespace TricentisTests.Features
 #line 44
     await testRunner.GivenAsync("I open the automobile insurance form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table13 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table23 = new global::Reqnroll.Table(new string[] {
                             "date of manufacture",
                             "01/15/2099"});
 #line 45
-    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table13, "When ");
+    await testRunner.WhenAsync("I enter the vehicle data:", ((string)(null)), table23, "When ");
 #line hidden
 #line 47
     await testRunner.ThenAsync(("the \"date of manufacture\" field shows the error \"Must be today or somewhere in th" +

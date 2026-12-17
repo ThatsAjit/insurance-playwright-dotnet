@@ -26,7 +26,7 @@ Notes on the app:
 - Validation messages come from the idealforms library (`Must be a number between 1 and 2000`,
   `Must be only digits`, ...) plus three custom rules for dates and age.
 
-## Features and scenarios (14)
+## Features and scenarios (21)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -43,6 +43,13 @@ Notes on the app:
 | quote | Sending the quote with valid contact details succeeds |
 | quote | Confirm password must match the password |
 | quote | E-mail must be a valid address |
+| vehicle-types (`@vehicletypes`) | The home page offers insurance for four vehicle types |
+| vehicle-types | The motorcycle form asks for the model and cylinder capacity |
+| vehicle-types | The truck form asks for payload and total weight |
+| vehicle-types | A truck's payload must be between 1 and 1000 |
+| vehicle-types | The camper form asks for payload, total weight and right hand drive |
+| vehicle-types | Going back to the vehicle step keeps the entered data |
+| vehicle-types | The price table compares the plans on claims discount and worldwide cover |
 
 ## Running
 

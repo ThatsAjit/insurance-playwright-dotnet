@@ -1,4 +1,5 @@
 using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
 using TricentisTests.Support;
 
 namespace TricentisTests.Pages;
@@ -32,6 +33,9 @@ public class QuotePage : BasePage
         ["damage insurance"] = "damageinsurance", ["courtesy car"] = "courtesycar",
         ["e-mail"] = "email", ["phone"] = "phone", ["username"] = "username", ["password"] = "password",
         ["confirm password"] = "confirmpassword", ["comments"] = "Comments",
+        // Rows that only some vehicle types show
+        ["model"] = "model", ["cylinder capacity"] = "cylindercapacity", ["motorcycle seats"] = "numberofseatsmotorcycle",
+        ["payload"] = "payload", ["total weight"] = "totalweight", ["right hand drive"] = "righthanddriveyes",
     };
 
     private static readonly Dictionary<string, string> HobbyIds = new()
@@ -50,6 +54,8 @@ public class QuotePage : BasePage
     }
 
     private ILocator PriceTable => Page.Locator("#priceTable");
+    private ILocator HomeNav => Page.Locator(".main-navigation a[id^='nav_']");
+    private ILocator FormTitle => Page.Locator("#selectedinsurance");
     public ILocator SuccessAlert => Page.Locator(".sweet-alert.visible");
     public ILocator SuccessTitle => SuccessAlert.Locator("h2");
 
@@ -60,6 +66,72 @@ public class QuotePage : BasePage
         await Page.Locator("#nav_automobile").First.ClickAsync(); // the id appears twice on the home page
         await Page.Locator("#make").WaitForAsync();
         return this;
+    }
+
+    /// <summary>The public home page (index.php), from which each vehicle type's form is reached.</summary>
+    public async Task<QuotePage> OpenHomeAsync()
+    {
+        await Page.GotoAsync(TestConfig.BaseUrl.TrimEnd('/') + "/index.php");
+        await Page.Locator(".main-navigation a#nav_automobile").WaitForAsync();
+        return this;
+    }
+
+    /// <summary>Texts of the vehicle links in the main navigation; the social links carry an icon only.</summary>
+    public async Task<IReadOnlyList<string>> NavigationLinksAsync() =>
+        (await HomeNav.AllInnerTextsAsync()).Select(t => t.Trim()).Where(t => t.Length > 0).ToList();
+
+    /// <summary>Follows the home page link of a vehicle type (Automobile, Truck, Motorcycle, Camper); the app keeps the type in a cookie.</summary>
+    public async Task<QuotePage> OpenFormAsync(string vehicleType)
+    {
+        await OpenHomeAsync();
+        await Page.Locator($".main-navigation a#nav_{vehicleType.ToLowerInvariant()}").ClickAsync();
+        await Page.Locator("#make").WaitForAsync();
+        await Expect(FormTitle).Not.ToBeEmptyAsync();
+        return this;
+    }
+
+    /// <summary>e.g. "Truck Insurance".</summary>
+    public async Task<string> FormTitleAsync() => (await FormTitle.InnerTextAsync()).Trim();
+
+    /// <summary>Whether a field's row is on the form: the app removes the rows that do not apply to the vehicle type.</summary>
+    public Task<bool> IsFieldShownAsync(string key) =>
+        Page.EvaluateAsync<bool>(
+            "id => { const el = document.getElementById(id); if (!el) return false; const f = el.closest('.field') || el; return !!(f.offsetWidth || f.offsetHeight || f.getClientRects().length); }",
+            FieldIds[key]);
+
+    /// <summary>The visible step's Prev button.</summary>
+    public async Task<QuotePage> PrevAsync()
+    {
+        await Page.Locator("button.prev:visible").First.ClickAsync();
+        return this;
+    }
+
+    /// <summary>The current value of a field: the selected option's text for dropdowns, the typed text otherwise.</summary>
+    public async Task<string> FieldValueAsync(string key)
+    {
+        var element = Page.Locator($"#{FieldIds[key]}");
+        var tag = await element.EvaluateAsync<string>("el => el.tagName.toLowerCase()");
+        if (tag == "select")
+        {
+            return (await element.EvaluateAsync<string>("el => el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''")).Trim();
+        }
+        return (await element.InputValueAsync()).Trim();
+    }
+
+    /// <summary>The cells of a price table row after its label, e.g. "Worldwide Cover" -> [No, Limited, Limited, Unlimited].</summary>
+    public async Task<IReadOnlyList<string>> PriceTableRowAsync(string label)
+    {
+        await PriceTable.WaitForAsync();
+        var rows = PriceTable.Locator("tbody tr");
+        for (var i = 0; i < await rows.CountAsync(); i++)
+        {
+            var cells = (await rows.Nth(i).Locator("td").AllTextContentsAsync()).Select(t => t.Trim()).ToList();
+            if (cells.Count > 0 && cells[0] == label)
+            {
+                return cells.Skip(1).ToList();
+            }
+        }
+        throw new ArgumentException($"No price table row labelled {label}");
     }
 
     public async Task<string> CurrentStepAsync()
